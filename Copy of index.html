@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ROVEX — Built to Move. Made to Stand Out.</title>
+  <meta name="description" content="ROVEX premium men's tracksuits. Built to move. Made to stand out. Order now with special bundle offers.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ROVEX — Built to Move. Made to Stand Out.">
+  <meta property="og:description" content="Premium men's tracksuits in three colors. Bundle offers available.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#home" class="logo" aria-label="ROVEX home">
+        <!-- Place your original logo file next to this page as logo.png (white logo, transparent background) -->
+        <img src="logo.png" alt="ROVEX">
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#collection">Collection</a>
+        <a href="#offers">Offers</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="cartBtn" aria-label="Open shopping bag">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="badge" id="cartBadge">0</span>
+        </button>
+        <button class="icon-btn burger" id="burger" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <div class="hero-bg">
+        <!-- Add a cinematic photo of a male model in a ROVEX tracksuit as hero.jpg -->
+        <img src="heroo.jpeg" alt="" onerror="this.remove()">
+      </div>
+      <div class="container hero-content">
+        <p class="eyebrow reveal">New Collection — Tracksuits</p>
+        <h1 class="hero-title">
+          <span class="line reveal">BUILT TO MOVE.</span>
+          <span class="line outline reveal">MADE TO STAND OUT.</span>
+        </h1>
+        <p class="hero-sub reveal">Redefine your everyday style with ROVEX.</p>
+        <div class="hero-cta reveal">
+          <a href="#offers" class="btn btn-primary">Shop Now <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="#collection" class="btn btn-ghost">Explore Collection</a>
+        </div>
+      </div>
+      <a href="#collection" class="scroll-cue" aria-label="Scroll down"><i class="fa-solid fa-chevron-down"></i></a>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="m-group"><span>Built to move</span><i class="dot"></i><span class="o">Made to stand out</span><i class="dot"></i><span>ROVEX</span><i class="dot"></i><span class="o">Tracksuits</span><i class="dot"></i></div>
+        <div class="m-group"><span>Built to move</span><i class="dot"></i><span class="o">Made to stand out</span><i class="dot"></i><span>ROVEX</span><i class="dot"></i><span class="o">Tracksuits</span><i class="dot"></i></div>
+      </div>
+    </div>
+
+    <!-- ============ FEATURED COLLECTION ============ -->
+    <section class="section" id="collection">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Featured Collection</p>
+          <h2>ONE TRACKSUIT. THREE COLORS.</h2>
+          <p class="lead">Pick your shade, choose your size, and add it to your bag.</p>
+        </div>
+        <div class="grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ PRODUCT DETAILS ============ -->
+    <section class="section section-alt" id="product">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Product Details</p>
+          <h2>LOOK CLOSER</h2>
+        </div>
+        <div id="detail" class="detail reveal"></div>
+      </div>
+    </section>
+
+    <!-- ============ SPECIAL OFFERS ============ -->
+    <section class="section" id="offers">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Special Offers</p>
+          <h2>THE MORE, THE BETTER</h2>
+          <p class="lead">Mix any colors and sizes. Bundle pricing applies automatically.</p>
+        </div>
+        <div class="offers" id="offerGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section section-flush" id="how">
+      <div class="container">
+        <div class="steps">
+          <div class="step reveal"><span class="step-n">01</span><h3>Choose</h3><p>Pick your shade, your size and the offer that suits you.</p></div>
+          <div class="step reveal"><span class="step-n">02</span><h3>Fill in</h3><p>Add your name, phone number and delivery address.</p></div>
+          <div class="step reveal"><span class="step-n">03</span><h3>Confirm</h3><p>Send your order on WhatsApp and we take it from there.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHY ROVEX ============ -->
+    <section class="section section-alt" id="why">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Why ROVEX?</p>
+          <h2>MADE DIFFERENT</h2>
+        </div>
+        <div class="why-grid">
+          <article class="why reveal">
+            <i class="fa-solid fa-gem"></i>
+            <h3>Premium Quality</h3>
+            <p>Carefully selected fabrics built to hold their shape, wash after wash.</p>
+          </article>
+          <article class="why reveal">
+            <i class="fa-solid fa-person-running"></i>
+            <h3>Comfortable Fit</h3>
+            <p>A clean, relaxed cut that moves with you, from the gym to the street.</p>
+          </article>
+          <article class="why reveal">
+            <i class="fa-solid fa-bolt"></i>
+            <h3>Modern Streetwear Design</h3>
+            <p>Minimal lines and bold attitude. Made to be seen, never overdone.</p>
+          </article>
+          <article class="why reveal">
+            <i class="fa-solid fa-ruler-combined"></i>
+            <h3>Attention to Detail</h3>
+            <p>Precise stitching, refined finishing and details that make the difference.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REVIEWS ============ -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Customer Reviews</p>
+          <h2>WORN & APPROVED</h2>
+        </div>
+        <div class="reviews" id="reviewGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section section-alt" id="faq">
+      <div class="container narrow">
+        <div class="section-head reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2>GOOD TO KNOW</h2>
+        </div>
+        <div class="faq" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- ============ ORDER FORM ============ -->
+    <section class="section" id="order">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Checkout</p>
+          <h2>PLACE YOUR ORDER</h2>
+          <p class="lead">Fill in your details and confirm. We'll finalize your order on WhatsApp.</p>
+        </div>
+
+        <div class="order-grid" id="orderGrid">
+          <form class="order-form reveal" id="orderForm" novalidate>
+            <h3 class="block-title"><span>01</span> Choose your offer</h3>
+            <div class="offer-picks" id="offerPicks"></div>
+            <div class="qty-row">
+              <span class="label">Quantity (tracksuits)</span>
+              <div class="stepper" id="orderQty">
+                <button type="button" data-a="minus" aria-label="Decrease quantity"><i class="fa-solid fa-minus"></i></button>
+                <output id="orderQtyVal">0</output>
+                <button type="button" data-a="plus" aria-label="Increase quantity"><i class="fa-solid fa-plus"></i></button>
+              </div>
+            </div>
+
+            <h3 class="block-title"><span>02</span> Color & size for each tracksuit</h3>
+            <div class="units" id="unitRows"></div>
+            <p class="field-error" id="unitsError" role="alert"></p>
+
+            <h3 class="block-title"><span>03</span> Delivery details</h3>
+            <div class="fields">
+              <div class="field">
+                <label for="fName">Full name</label>
+                <input type="text" id="fName" name="name" autocomplete="name" placeholder="Your full name">
+                <span class="field-error"></span>
+              </div>
+              <div class="field">
+                <label for="fPhone">Phone number</label>
+                <input type="tel" id="fPhone" name="phone" autocomplete="tel" inputmode="tel" placeholder="01XXXXXXXXX">
+                <span class="field-error"></span>
+              </div>
+              <div class="field">
+                <label for="fGov">Governorate</label>
+                <select id="fGov" name="governorate"></select>
+                <span class="field-error"></span>
+              </div>
+              <div class="field full">
+                <label for="fAddress">Detailed address</label>
+                <textarea id="fAddress" name="address" rows="3" autocomplete="street-address" placeholder="Street, building, floor, apartment, landmark"></textarea>
+                <span class="field-error"></span>
+              </div>
+              <div class="field full">
+                <label for="fNotes">Notes <em>(optional)</em></label>
+                <input type="text" id="fNotes" name="notes" placeholder="Anything we should know?">
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg" id="confirmBtn">
+              <i class="fa-brands fa-whatsapp"></i> Confirm Order
+            </button>
+            <p class="fineprint">By confirming, your order opens in WhatsApp so we can complete it with you.</p>
+          </form>
+
+          <aside class="summary reveal" aria-label="Order summary">
+            <h3 class="block-title">Order Summary</h3>
+            <p class="summary-offer" id="sumOffer">No items yet</p>
+            <ul class="sum-lines" id="sumLines"></ul>
+            <dl class="sum-totals">
+              <div><dt>Subtotal</dt><dd id="sumSub">0 EGP</dd></div>
+              <div class="save" id="sumSaveRow" hidden><dt>Offer savings</dt><dd id="sumSave">0 EGP</dd></div>
+              <div class="total"><dt>Total</dt><dd id="sumTotal">0 EGP</dd></div>
+            </dl>
+          </aside>
+        </div>
+
+        <div class="success" id="orderSuccess" hidden>
+          <i class="fa-solid fa-circle-check"></i>
+          <h3>ORDER READY</h3>
+          <p>WhatsApp should have opened with your order. If it didn't, tap below to send it.</p>
+          <div class="success-actions">
+            <a class="btn btn-primary" id="resendLink" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Open WhatsApp</a>
+            <button class="btn btn-ghost" id="backToShop" type="button">Back to shop</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER / CONTACT ============ -->
+  <footer class="footer" id="contact">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="logo.png" alt="ROVEX">
+        <p>Built to move. Made to stand out.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a id="footWa" href="#" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Order on WhatsApp</a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i> Instagram</a>
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i> Facebook</a>
+        <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i> TikTok</a>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#collection">Collection</a>
+        <a href="#offers">Offers</a>
+        <a href="#faq">FAQ</a>
+        <a href="#order">Order</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="year"></span> ROVEX. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <!-- ============ CART DRAWER ============ -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="Shopping bag" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>Your Bag <span id="drawerCount"></span></h3>
+      <button class="icon-btn" id="drawerClose" aria-label="Close bag"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot" id="drawerFoot">
+      <div class="drawer-row"><span>Subtotal</span><span id="dSub">0 EGP</span></div>
+      <div class="drawer-row save" id="dSaveRow" hidden><span>Offer savings</span><span id="dSave">0 EGP</span></div>
+      <div class="drawer-row total"><span>Total</span><span id="dTotal">0 EGP</span></div>
+      <button class="btn btn-primary btn-block" id="checkoutBtn">Checkout <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </aside>
+
+  <!-- ============ STICKY MOBILE ORDER BAR ============ -->
+  <a href="#order" class="sticky-order" id="stickyOrder">
+    <span class="so-text" id="stickyText">Order Now</span>
+    <span class="so-total" id="stickyTotal">from 1,400 EGP</span>
+    <i class="fa-solid fa-arrow-right"></i>
+  </a>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+    <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+    <img id="lbImg" alt="">
+    <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+    <span class="lb-count" id="lbCount"></span>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
