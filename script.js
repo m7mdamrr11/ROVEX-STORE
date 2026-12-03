@@ -7,7 +7,7 @@
 
   /* ---------------- CONFIG (edit these) ---------------- */
   const CONFIG = {
-    whatsapp: '201068755277',          // +20 10 68755277 (country code + number, digits only)
+    whatsapp: '201000836212',          // +20 10 00836212 (country code + number, digits only)
     storageKey: 'rovex_cart_v1',
     maxUnits: 12,
     offers: { 1: 1400, 2: 2599, 3: 3799 } // EGP price for 1 / 2 / 3 tracksuits
