@@ -10,7 +10,8 @@
     whatsapp: '201000836212',          // +20 10 00836212 (country code + number, digits only)
     storageKey: 'rovex_cart_v1',
     maxUnits: 12,
-    offers: { 1: 1400, 2: 2599, 3: 3799 } // EGP price for 1 / 2 / 3 tracksuits
+    list: 1400,                        // original price per piece (before discount)
+    offers: { 1: 1200, 2: 2200, 3: 3000 } // discounted EGP price for 1 / 2 / 3 tracksuits
   };
 
   const SIZES = ['M', 'L', 'XL', 'XXL'];
@@ -55,13 +56,31 @@
   const media = (src, alt, extra = '') =>
     `<i class="fa-solid fa-shirt ph-icon"></i><img src="${esc(src)}" alt="${esc(alt)}" ${extra} onerror="this.remove()">`;
 
-  /** Bundle pricing: every full set of 3 = 3,799; leftover 2 = 2,599; leftover 1 = 1,400 */
+  /** Bundle pricing: every full set of 3 = 3,000; leftover 2 = 2,200; leftover 1 = 1,200 (original price 1,400 each) */
   function priceFor(n) {
     const o = CONFIG.offers;
     const threes = Math.floor(n / 3), rem = n % 3;
     return threes * o[3] + (rem === 2 ? o[2] : rem === 1 ? o[1] : 0);
   }
-  const fullPrice = n => n * CONFIG.offers[1];
+  const fullPrice = n => n * CONFIG.list;
+  /** Before/after price markup: crossed-out original + discounted price */
+  const priceHTML = n => `<s class="was">${fmt(fullPrice(n))}</s><b class="now">${fmt(priceFor(n))}</b>`;
+
+  // Small style block for the before/after prices (move to style.css if you prefer)
+  (() => {
+    const st = document.createElement('style');
+    st.textContent = `
+      .was{color:#8a8a8a;text-decoration:line-through;text-decoration-thickness:1.5px;font-weight:500;font-size:.78em;line-height:1.2;white-space:nowrap}
+      .now{font-weight:inherit;color:inherit;white-space:nowrap}
+      .price,.pd-price{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+      .pd-price{align-items:flex-start}
+      .pick span{display:flex;flex-direction:column;align-items:center;gap:2px}
+      .o-was{display:block;margin-bottom:2px}
+      .o-was .was{font-size:1rem}
+      .disc-badge{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;background:#c62828;color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.04em}
+    `;
+    document.head.appendChild(st);
+  })();
   const offerLabel = n => ({ 1: 'One Tracksuit', 2: 'Two Tracksuits', 3: 'Three Tracksuits' }[n] || `${n} Tracksuits (bundle pricing)`);
 
   /* ---------------- State ---------------- */
@@ -158,7 +177,7 @@
               <span class="eyebrow-sm">${esc(P.name)}</span>
               <h3><span class="chip" style="--c:${c.hex}"></span>${esc(c.name)}</h3>
             </div>
-            <span class="price">${fmt(CONFIG.offers[1])}</span>
+            <span class="price">${priceHTML(1)}</span>
           </div>
           <div class="sizes" role="group" aria-label="Select size">${sizesHTML(cardSel[c.name])}</div>
           <button type="button" class="btn btn-primary btn-block" data-a="add"><i class="fa-solid fa-bag-shopping"></i> Add to Cart</button>
@@ -220,7 +239,7 @@
             <p class="eyebrow">The ROVEX Tracksuit</p>
             <h3>${esc(c.name)}</h3>
           </div>
-          <p class="pd-price">${fmt(CONFIG.offers[1])}</p>
+          <p class="pd-price">${priceHTML(1)}<span class="disc-badge">SAVE ${fmt(fullPrice(1) - priceFor(1))}</span></p>
           <p class="pd-desc">${esc(P.desc)}</p>
           <div class="opt">
             <span class="label">Color — <b>${esc(c.name)}</b></span>
@@ -239,7 +258,7 @@
               <button type="button" data-a="dplus" aria-label="Increase"><i class="fa-solid fa-plus"></i></button>
             </div>
           </div>
-          <button type="button" class="btn btn-primary btn-block btn-lg" data-a="dadd"><i class="fa-solid fa-bag-shopping"></i> Add to Cart — ${fmt(CONFIG.offers[1] * detail.qty)}</button>
+          <button type="button" class="btn btn-primary btn-block btn-lg" data-a="dadd"><i class="fa-solid fa-bag-shopping"></i> Add to Cart — ${fmt(priceFor(detail.qty))}</button>
           <ul class="feats">${FEATURES.map(f => `<li><i class="fa-solid fa-square"></i>${f}</li>`).join('')}</ul>
         </div>
       </div>`;
@@ -285,8 +304,9 @@
         <span class="pieces">0${c.n}</span>
         <h3>${c.title}</h3>
         <div>
+          <span class="o-was"><s class="was">${fullPrice(c.n).toLocaleString('en-US')} EGP</s></span>
           <div class="o-price">${o[c.n].toLocaleString('en-US')}<small>EGP</small></div>
-          <p class="o-per">${c.n > 1 ? `${per.toLocaleString('en-US')} EGP per tracksuit` : 'Standard price'}</p>
+          <p class="o-per">${per.toLocaleString('en-US')} EGP per tracksuit</p>
         </div>
         ${save > 0 ? `<span class="o-save">Save ${save.toLocaleString('en-US')} EGP</span>` : ''}
         <ul>${c.perks.map(x => `<li><i class="fa-solid fa-check"></i>${x}</li>`).join('')}</ul>
@@ -407,7 +427,7 @@
       <button type="button" class="pick ${cart.length === n ? 'on' : ''}" data-n="${n}" aria-pressed="${cart.length === n}">
         ${n === 3 ? '<span class="mini">Best value</span>' : ''}
         <b>${offerLabel(n)}</b>
-        <span>${fmt(o[n])}</span>
+        <span><s class="was">${fmt(fullPrice(n))}</s><b class="now">${fmt(o[n])}</b></span>
       </button>`).join('');
   }
 
@@ -434,7 +454,7 @@
     const n = cart.length, t = totals(n);
     $('#sumOffer').textContent = n ? offerLabel(n) : 'No items yet';
     $('#sumLines').innerHTML = cart.map((u, i) =>
-      `<li><span>${i + 1}. ${esc(byId(u.pid).name)} — ${esc(u.color)} / ${u.size || '—'}</span><span>${fmt(CONFIG.offers[1])}</span></li>`).join('');
+      `<li><span>${i + 1}. ${esc(byId(u.pid).name)} — ${esc(u.color)} / ${u.size || '—'}</span><span>${fmt(CONFIG.list)}</span></li>`).join('');
     $('#sumSub').textContent = fmt(t.sub);
     $('#sumSaveRow').hidden = t.save <= 0;
     $('#sumSave').textContent = '− ' + fmt(t.save);
@@ -527,7 +547,8 @@
       ...cart.map((u, i) => `${i + 1}. ${byId(u.pid).name} — ${u.color} — Size ${u.size}`),
       '',
       `Offer: ${offerLabel(n)}`,
-      t.save > 0 ? `Savings: ${fmt(t.save)}` : null,
+      `Original price: ${fmt(t.sub)}`,
+      t.save > 0 ? `Discount: − ${fmt(t.save)}` : null,
       `*Total: ${fmt(t.total)}*`
     ];
     const notes = $('#fNotes').value.trim();
